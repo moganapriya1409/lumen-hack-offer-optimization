@@ -1,0 +1,32 @@
+import pandas as pd
+from aiml.reward import compute_reward
+from aiml.bandit_policy import ContextualEpsilonGreedy, ARMS
+
+# Step 2a: Load recommendations
+df = pd.read_csv("outputs/recommendations.csv")  # sent by your teammate
+
+results = []
+
+# Step 2b: Run offer optimization for each user
+for _, row in df.iterrows():
+    user = {
+        "plan_tier": row["current_plan"],
+        "recommended_plan": row["recommended_plan"],
+        "churn_prob": row["churn_prob"]
+    }
+
+    # simulate your bandit / reward
+    reward, retained, new_plan = compute_reward(user, arm="discount10")  # example arm
+    results.append({
+        "user_id": row["user_id"],
+        "current_plan": row["current_plan"],
+        "recommended_plan": row["recommended_plan"],
+        "optimized_plan": new_plan,
+        "reward": reward,
+        "retained": retained
+    })
+
+# Step 2c: Save results for frontend
+df_results = pd.DataFrame(results)
+df_results.to_csv("outputs/offer_optimized_results.csv", index=False)
+print("Offer Optimization complete and saved!")

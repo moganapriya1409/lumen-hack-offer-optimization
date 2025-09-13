@@ -1,0 +1,13 @@
+user_id,action,reward,retained,new_plan
+1,no_action,5.0,True,basic
+1,upgrade,10.0,True,standard
+1,downgrade,0.0,False,basic
+1,discount10,4.0,True,basic
+2,no_action,0.0,False,premium
+2,upgrade,20.0,True,premium
+2,downgrade,10.0,True,standard
+2,discount10,16.0,True,premium
+3,no_action,0.0,False,basic
+3,upgrade,10.0,True,standard
+3,downgrade,0.0,False,basic
+3,discount10,-0.5,False,basic
